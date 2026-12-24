@@ -45,7 +45,8 @@
 | 💾 **Yedekleme** | Tüm verileri JSON dosyasına aktar, yeni telefonda geri yükle. Dosya izni gerekmez. |
 | 💱 **Para birimi** | ₺ · $ · € · £ |
 | 🌍 **Türkçe ve İngilizce** | Telefonun dilini izler, ayarlardan değiştirilebilir. |
-| 🌙 **Koyu tema** ve **cam görünüm** | Mor-indigo renkli arka plan üstünde buzlu cam kartlar ve yüzen cam alt menü. |
+| 🎨 **Tema seçimi** | Sistem, açık, koyu, düz siyah (AMOLED) ve düz beyaz görünüm; mor, okyanus, nane, gün batımı, gül ve grafit renk temaları. |
+| 🧊 **Liquid Glass arayüz** | Buzlu cam kartlar, yüzen cam alt menü ve + butonu, iOS tarzı ayarlar, açma kapama düğmeleri ve Inter yazı tipi. |
 
 > Yukarıdaki görseller tanıtım çizimidir, uygulamadan alınmış ekran görüntüsü değildir.
 
@@ -110,7 +111,7 @@ gradle assembleDebug
 - Stats: last 6 months spending chart, category donut chart, average fixed monthly / yearly costs, bills vs subscriptions
 - Payment history with undo
 - Backup: export / import a JSON file (no permission needed)
-- Turkish and English (follows the phone language, switchable in Settings), dark theme, ₺ $ € £
+- Turkish and English (follows the phone language, switchable in Settings), themes: system, light, dark, pure black, pure white + 6 colour accents, Inter font, ₺ $ € £
 - Frosted "liquid glass" cards over a violet-indigo background
 
 **Privacy:** no internet permission, no account, no ads, no bank connection. Only two permissions: show notifications and start at boot (to restore the daily reminder). No exact alarm, SMS, contacts or location permission. Your data stays on your phone.
