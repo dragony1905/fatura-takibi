@@ -44,6 +44,7 @@
     <color name="glass_sheen">#73FFFFFF</color>
     <color name="glass_tint">#267C3AED</color>
     <color name="glass_dialog">#F5FBFAFF</color>
+    <color name="glass_pressed">#14000000</color>
 
     <!-- Window gradient + drifting blobs -->
     <color name="bg_top">#F3EEFF</color>

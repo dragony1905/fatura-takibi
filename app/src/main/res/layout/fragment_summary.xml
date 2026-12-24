@@ -56,7 +56,7 @@
                                 android:paddingTop="4dp"
                                 android:paddingEnd="12dp"
                                 android:paddingBottom="4dp"
-                                android:textColor="@color/md_primary"
+                                android:textColor="?attr/colorPrimary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="14dp"
                                 android:text="@string/summary_total_label"
-                                android:textColor="@color/text_muted"
+                                android:textColor="?attr/textMuted"
                                 android:textSize="14sp" />
 
                             <TextView
@@ -81,7 +81,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFeatureSettings="tnum"
-                                android:textColor="@color/text_muted"
+                                android:textColor="?attr/textMuted"
                                 android:textSize="14sp" />
 
                             <TextView
@@ -96,12 +96,12 @@
                                 android:paddingTop="5dp"
                                 android:paddingEnd="12dp"
                                 android:paddingBottom="5dp"
-                                android:textColor="@color/status_overdue"
+                                android:textColor="?attr/statusOverdue"
                                 android:textSize="13sp"
                                 android:textStyle="bold"
                                 android:visibility="gone"
                                 app:drawableStartCompat="@drawable/ic_warning"
-                                app:drawableTint="@color/status_overdue" />
+                                app:drawableTint="?attr/statusOverdue" />
                         </LinearLayout>
 
                         <com.dragony.faturatakibi.ui.RingView
@@ -149,7 +149,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/subs_title"
-                            android:textColor="@color/md_on_surface"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -158,7 +158,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:textColor="@color/text_muted"
+                            android:textColor="?attr/textMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -175,7 +175,7 @@
                             android:layout_height="wrap_content"
                             android:fontFeatureSettings="tnum"
                             android:maxLines="1"
-                            android:textColor="@color/md_on_surface"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -186,7 +186,7 @@
                             android:layout_marginTop="2dp"
                             android:fontFeatureSettings="tnum"
                             android:maxLines="1"
-                            android:textColor="@color/text_muted"
+                            android:textColor="?attr/textMuted"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -199,7 +199,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/section_overdue"
-                android:textColor="@color/status_overdue"
+                android:textColor="?attr/statusOverdue"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -236,10 +236,10 @@
                     android:gravity="center_vertical"
                     android:padding="20dp"
                     android:text="@string/upcoming_empty"
-                    android:textColor="@color/text_muted"
+                    android:textColor="?attr/textMuted"
                     android:textSize="15sp"
                     app:drawableStartCompat="@drawable/ic_check"
-                    app:drawableTint="@color/status_paid" />
+                    app:drawableTint="?attr/statusPaid" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

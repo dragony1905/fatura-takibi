@@ -7,11 +7,9 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
-import androidx.core.content.ContextCompat
 import com.dragony.faturatakibi.R
 import kotlin.math.max
 import kotlin.math.min
@@ -30,25 +28,26 @@ class BarChartView @JvmOverloads constructor(
     data class Bar(val label: String, val value: Float, val valueLabel: String, val highlight: Boolean)
 
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.chart_track)
+        color = context.attrColor(R.attr.chartTrack)
     }
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val inactiveColor = ContextCompat.getColor(context, R.color.chart_bar_inactive)
+    private val inactiveColor = context.attrColor(R.attr.chartBarInactive)
+    private val regular = context.inter(InterWeight.MEDIUM)
+    private val bold = context.inter(InterWeight.BOLD)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         textSize = context.spf(12f)
+        typeface = regular
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        typeface = context.inter(InterWeight.SEMIBOLD)
     }
-    private val onSurface = ContextCompat.getColor(context, R.color.md_on_surface)
-    private val muted = ContextCompat.getColor(context, R.color.text_muted)
-    private val brand = ContextCompat.getColor(context, R.color.brand)
-    private val brand2 = ContextCompat.getColor(context, R.color.brand_2)
-    private val brandLight = ContextCompat.getColor(context, R.color.brand_light)
-
-    private val bold = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+    private val onSurface = context.attrColor(com.google.android.material.R.attr.colorOnSurface)
+    private val muted = context.attrColor(R.attr.textMuted)
+    private val brand = context.attrColor(R.attr.brandColor)
+    private val brand2 = context.attrColor(R.attr.brandColor2)
+    private val brandLight = context.attrColor(R.attr.brandColorLight)
 
     private var bars: List<Bar> = emptyList()
     private var progress = 1f
@@ -151,7 +150,7 @@ class BarChartView @JvmOverloads constructor(
 
             // month label
             labelPaint.color = if (bar.highlight) onSurface else muted
-            labelPaint.typeface = if (bar.highlight) bold else Typeface.DEFAULT
+            labelPaint.typeface = if (bar.highlight) bold else regular
             val baseline = chartBottom + labelArea / 2f - (labelPaint.descent() + labelPaint.ascent()) / 2f
             canvas.drawText(bar.label, cx, baseline, labelPaint)
         }

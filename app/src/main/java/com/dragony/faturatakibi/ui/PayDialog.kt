@@ -90,6 +90,8 @@ object PayDialog {
         tilDate.setStartIconOnClickListener(openPicker)
 
         btnCancel.setOnClickListener { dialog.dismiss() }
+        btnCancel.pressable()
+        btnConfirm.pressable()
         btnConfirm.setOnClickListener {
             val amount = Money.parse(etAmount.text?.toString().orEmpty())
             if (amount == null || amount <= 0.0) {

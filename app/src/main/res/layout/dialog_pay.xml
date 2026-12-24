@@ -122,7 +122,7 @@
         android:text="@string/b_pay_autopay_note"
         android:visibility="gone"
         app:drawableStartCompat="@drawable/ic_autopay"
-        app:drawableTint="@color/brand" />
+        app:drawableTint="?attr/brandColor" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_pay_confirm"
@@ -136,7 +136,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_pay_cancel"
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Fatura.TextButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"

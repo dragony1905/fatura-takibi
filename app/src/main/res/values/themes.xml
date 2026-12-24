@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ===================== App theme ===================== -->
+    <!-- ===================== App theme =====================
+         Default palette = violet glass. At runtime ThemeManager.apply() adds one
+         ThemeOverlay.Fatura.Accent.* and, for the plain modes, ThemeOverlay.Fatura.Surface.*.
+         Switchable colors are theme attributes (res/values/attrs.xml): use ?attr/... in XML. -->
     <style name="Theme.Fatura" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/md_primary</item>
         <item name="colorOnPrimary">@color/md_on_primary</item>
@@ -26,9 +29,59 @@
         <item name="colorSurfaceVariant">@color/md_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
         <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
         <item name="colorSurfaceInverse">@color/md_inverse_surface</item>
         <item name="colorOnSurfaceInverse">@color/md_inverse_on_surface</item>
         <item name="colorPrimaryInverse">@color/md_inverse_primary</item>
+
+        <!-- Switchable app colors (see attrs.xml) -->
+        <item name="glassFill">@color/glass_fill</item>
+        <item name="glassFillStrong">@color/glass_fill_strong</item>
+        <item name="glassStroke">@color/glass_stroke</item>
+        <item name="glassSheen">@color/glass_sheen</item>
+        <item name="glassTint">@color/glass_tint</item>
+        <item name="glassDialog">@color/glass_dialog</item>
+        <item name="glassPressed">@color/glass_pressed</item>
+        <item name="glassField">@color/glass_fill</item>
+        <item name="blob1">@color/blob_1</item>
+        <item name="blob2">@color/blob_2</item>
+        <item name="blob3">@color/blob_3</item>
+        <item name="blob4">@color/blob_4</item>
+        <item name="bgTop">@color/bg_top</item>
+        <item name="bgMid">@color/bg_mid</item>
+        <item name="bgBottom">@color/bg_bottom</item>
+        <item name="showGlassBlobs">true</item>
+        <item name="textMuted">@color/text_muted</item>
+        <item name="brandColor">@color/brand</item>
+        <item name="brandColor2">@color/brand_2</item>
+        <item name="brandColorLight">@color/brand_light</item>
+        <item name="onBrand">@color/on_brand</item>
+        <item name="statusPaid">@color/status_paid</item>
+        <item name="statusDue">@color/status_due</item>
+        <item name="statusOverdue">@color/status_overdue</item>
+        <item name="statusUpcoming">@color/status_upcoming</item>
+        <item name="chartTrack">@color/chart_track</item>
+        <item name="chartBarInactive">@color/chart_bar_inactive</item>
+        <item name="chartAccent">@color/accent</item>
+
+        <!-- Inter everywhere: plain TextViews via the theme, Material components via text appearances -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Fatura.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Fatura.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Fatura.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Fatura.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Fatura.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Fatura.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Fatura.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Fatura.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Fatura.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Fatura.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Fatura.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Fatura.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Fatura.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Fatura.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Fatura.LabelSmall</item>
 
         <!-- Liquid Glass: gradient window, fully transparent system bars (edge-to-edge) -->
         <item name="android:windowBackground">@drawable/bg_window</item>
@@ -45,6 +98,297 @@
         <item name="materialAlertDialogTheme">@style/Fatura.Dialog</item>
         <item name="bottomSheetDialogTheme">@style/Fatura.BottomSheet</item>
         <item name="toolbarStyle">@style/Fatura.Toolbar</item>
+    </style>
+
+    <!-- ===================== Accent overlays ===================== -->
+    <style name="ThemeOverlay.Fatura.Accent.Violet" parent="">
+        <item name="colorPrimary">@color/acc_violet_primary</item>
+        <item name="colorOnPrimary">@color/acc_violet_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_violet_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_violet_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_violet_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_violet_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_violet_on_primary_container</item>
+        <item name="brandColor">@color/acc_violet_brand</item>
+        <item name="brandColor2">@color/acc_violet_brand_2</item>
+        <item name="brandColorLight">@color/acc_violet_brand_light</item>
+        <item name="onBrand">@color/acc_violet_on_brand</item>
+        <item name="glassTint">@color/acc_violet_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_violet_bar_inactive</item>
+        <item name="blob1">@color/acc_violet_blob_1</item>
+        <item name="blob2">@color/acc_violet_blob_2</item>
+        <item name="blob3">@color/acc_violet_blob_3</item>
+        <item name="blob4">@color/acc_violet_blob_4</item>
+        <item name="bgTop">@color/acc_violet_bg_top</item>
+        <item name="bgMid">@color/acc_violet_bg_mid</item>
+        <item name="bgBottom">@color/acc_violet_bg_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Fatura.Accent.Ocean" parent="">
+        <item name="colorPrimary">@color/acc_ocean_primary</item>
+        <item name="colorOnPrimary">@color/acc_ocean_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_ocean_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_ocean_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_ocean_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_ocean_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_ocean_on_primary_container</item>
+        <item name="brandColor">@color/acc_ocean_brand</item>
+        <item name="brandColor2">@color/acc_ocean_brand_2</item>
+        <item name="brandColorLight">@color/acc_ocean_brand_light</item>
+        <item name="onBrand">@color/acc_ocean_on_brand</item>
+        <item name="glassTint">@color/acc_ocean_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_ocean_bar_inactive</item>
+        <item name="blob1">@color/acc_ocean_blob_1</item>
+        <item name="blob2">@color/acc_ocean_blob_2</item>
+        <item name="blob3">@color/acc_ocean_blob_3</item>
+        <item name="blob4">@color/acc_ocean_blob_4</item>
+        <item name="bgTop">@color/acc_ocean_bg_top</item>
+        <item name="bgMid">@color/acc_ocean_bg_mid</item>
+        <item name="bgBottom">@color/acc_ocean_bg_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Fatura.Accent.Mint" parent="">
+        <item name="colorPrimary">@color/acc_mint_primary</item>
+        <item name="colorOnPrimary">@color/acc_mint_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_mint_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_mint_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_mint_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_mint_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_mint_on_primary_container</item>
+        <item name="brandColor">@color/acc_mint_brand</item>
+        <item name="brandColor2">@color/acc_mint_brand_2</item>
+        <item name="brandColorLight">@color/acc_mint_brand_light</item>
+        <item name="onBrand">@color/acc_mint_on_brand</item>
+        <item name="glassTint">@color/acc_mint_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_mint_bar_inactive</item>
+        <item name="blob1">@color/acc_mint_blob_1</item>
+        <item name="blob2">@color/acc_mint_blob_2</item>
+        <item name="blob3">@color/acc_mint_blob_3</item>
+        <item name="blob4">@color/acc_mint_blob_4</item>
+        <item name="bgTop">@color/acc_mint_bg_top</item>
+        <item name="bgMid">@color/acc_mint_bg_mid</item>
+        <item name="bgBottom">@color/acc_mint_bg_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Fatura.Accent.Sunset" parent="">
+        <item name="colorPrimary">@color/acc_sunset_primary</item>
+        <item name="colorOnPrimary">@color/acc_sunset_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_sunset_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_sunset_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_sunset_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_sunset_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_sunset_on_primary_container</item>
+        <item name="brandColor">@color/acc_sunset_brand</item>
+        <item name="brandColor2">@color/acc_sunset_brand_2</item>
+        <item name="brandColorLight">@color/acc_sunset_brand_light</item>
+        <item name="onBrand">@color/acc_sunset_on_brand</item>
+        <item name="glassTint">@color/acc_sunset_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_sunset_bar_inactive</item>
+        <item name="chartAccent">@color/acc_sunset_chart_accent</item>
+        <item name="blob1">@color/acc_sunset_blob_1</item>
+        <item name="blob2">@color/acc_sunset_blob_2</item>
+        <item name="blob3">@color/acc_sunset_blob_3</item>
+        <item name="blob4">@color/acc_sunset_blob_4</item>
+        <item name="bgTop">@color/acc_sunset_bg_top</item>
+        <item name="bgMid">@color/acc_sunset_bg_mid</item>
+        <item name="bgBottom">@color/acc_sunset_bg_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Fatura.Accent.Rose" parent="">
+        <item name="colorPrimary">@color/acc_rose_primary</item>
+        <item name="colorOnPrimary">@color/acc_rose_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_rose_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_rose_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_rose_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_rose_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_rose_on_primary_container</item>
+        <item name="brandColor">@color/acc_rose_brand</item>
+        <item name="brandColor2">@color/acc_rose_brand_2</item>
+        <item name="brandColorLight">@color/acc_rose_brand_light</item>
+        <item name="onBrand">@color/acc_rose_on_brand</item>
+        <item name="glassTint">@color/acc_rose_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_rose_bar_inactive</item>
+        <item name="blob1">@color/acc_rose_blob_1</item>
+        <item name="blob2">@color/acc_rose_blob_2</item>
+        <item name="blob3">@color/acc_rose_blob_3</item>
+        <item name="blob4">@color/acc_rose_blob_4</item>
+        <item name="bgTop">@color/acc_rose_bg_top</item>
+        <item name="bgMid">@color/acc_rose_bg_mid</item>
+        <item name="bgBottom">@color/acc_rose_bg_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Fatura.Accent.Graphite" parent="">
+        <item name="colorPrimary">@color/acc_graphite_primary</item>
+        <item name="colorOnPrimary">@color/acc_graphite_on_primary</item>
+        <item name="colorPrimaryContainer">@color/acc_graphite_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/acc_graphite_on_primary_container</item>
+        <item name="colorSecondary">@color/acc_graphite_secondary</item>
+        <item name="colorSecondaryContainer">@color/acc_graphite_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/acc_graphite_on_primary_container</item>
+        <item name="brandColor">@color/acc_graphite_brand</item>
+        <item name="brandColor2">@color/acc_graphite_brand_2</item>
+        <item name="brandColorLight">@color/acc_graphite_brand_light</item>
+        <item name="onBrand">@color/acc_graphite_on_brand</item>
+        <item name="glassTint">@color/acc_graphite_glass_tint</item>
+        <item name="chartBarInactive">@color/acc_graphite_bar_inactive</item>
+        <item name="blob1">@color/acc_graphite_blob_1</item>
+        <item name="blob2">@color/acc_graphite_blob_2</item>
+        <item name="blob3">@color/acc_graphite_blob_3</item>
+        <item name="blob4">@color/acc_graphite_blob_4</item>
+        <item name="bgTop">@color/acc_graphite_bg_top</item>
+        <item name="bgMid">@color/acc_graphite_bg_mid</item>
+        <item name="bgBottom">@color/acc_graphite_bg_bottom</item>
+    </style>
+
+    <!-- ===================== Surface overlays (plain modes) ===================== -->
+    <!-- Pure black: OLED black window, solid near-black cards with a hairline edge, no blobs -->
+    <style name="ThemeOverlay.Fatura.Surface.Black" parent="">
+        <item name="android:windowBackground">@color/sb_window</item>
+        <item name="android:colorBackground">@color/sb_window</item>
+        <item name="colorOnBackground">@color/sb_on_surface</item>
+        <item name="colorSurface">@color/sb_surface</item>
+        <item name="colorOnSurface">@color/sb_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sb_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sb_on_surface_variant</item>
+        <item name="colorOutline">@color/sb_outline</item>
+        <item name="colorOutlineVariant">@color/sb_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/sb_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/sb_container_low</item>
+        <item name="colorSurfaceContainer">@color/sb_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sb_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sb_container_highest</item>
+        <item name="colorSurfaceInverse">@color/sb_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/sb_inverse_on_surface</item>
+        <item name="glassFill">@color/sb_card</item>
+        <item name="glassFillStrong">@color/sb_card_strong</item>
+        <item name="glassStroke">@color/sb_stroke</item>
+        <item name="glassSheen">@color/no_blob</item>
+        <item name="glassDialog">@color/sb_dialog</item>
+        <item name="glassPressed">@color/sb_pressed</item>
+        <item name="glassField">@color/sb_field</item>
+        <item name="textMuted">@color/sb_text_muted</item>
+        <item name="chartTrack">@color/sb_chart_track</item>
+        <item name="blob1">@color/no_blob</item>
+        <item name="blob2">@color/no_blob</item>
+        <item name="blob3">@color/no_blob</item>
+        <item name="blob4">@color/no_blob</item>
+        <item name="bgTop">@color/sb_window</item>
+        <item name="bgMid">@color/sb_window</item>
+        <item name="bgBottom">@color/sb_window</item>
+        <item name="showGlassBlobs">false</item>
+    </style>
+
+    <!-- Pure white: white window, solid light-gray cards with a hairline edge, no blobs -->
+    <style name="ThemeOverlay.Fatura.Surface.White" parent="">
+        <item name="android:windowBackground">@color/sw_window</item>
+        <item name="android:colorBackground">@color/sw_window</item>
+        <item name="colorOnBackground">@color/sw_on_surface</item>
+        <item name="colorSurface">@color/sw_surface</item>
+        <item name="colorOnSurface">@color/sw_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sw_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sw_on_surface_variant</item>
+        <item name="colorOutline">@color/sw_outline</item>
+        <item name="colorOutlineVariant">@color/sw_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/sw_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/sw_container_low</item>
+        <item name="colorSurfaceContainer">@color/sw_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sw_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sw_container_highest</item>
+        <item name="colorSurfaceInverse">@color/sw_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/sw_inverse_on_surface</item>
+        <item name="glassFill">@color/sw_card</item>
+        <item name="glassFillStrong">@color/sw_card_strong</item>
+        <item name="glassStroke">@color/sw_stroke</item>
+        <item name="glassSheen">@color/no_blob</item>
+        <item name="glassDialog">@color/sw_dialog</item>
+        <item name="glassPressed">@color/sw_pressed</item>
+        <item name="glassField">@color/sw_field</item>
+        <item name="textMuted">@color/sw_text_muted</item>
+        <item name="chartTrack">@color/sw_chart_track</item>
+        <item name="blob1">@color/no_blob</item>
+        <item name="blob2">@color/no_blob</item>
+        <item name="blob3">@color/no_blob</item>
+        <item name="blob4">@color/no_blob</item>
+        <item name="bgTop">@color/sw_window</item>
+        <item name="bgMid">@color/sw_window</item>
+        <item name="bgBottom">@color/sw_window</item>
+        <item name="showGlassBlobs">false</item>
+    </style>
+
+    <!-- ===================== Text appearances (Inter) ===================== -->
+    <style name="TextAppearance.Fatura.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="TextAppearance.Fatura.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
     </style>
 
     <!-- ===================== Shapes ===================== -->
@@ -71,10 +415,23 @@
     <!-- ===================== Dialogs & sheets ===================== -->
     <style name="Fatura.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="alertDialogStyle">@style/Fatura.Dialog.Surface</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Fatura.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Fatura.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Fatura.DialogButton</item>
+    </style>
+
+    <style name="Fatura.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="rippleColor">?attr/glassPressed</item>
     </style>
 
     <style name="Fatura.Dialog.Surface" parent="MaterialAlertDialog.Material3">
-        <item name="backgroundTint">@color/glass_dialog</item>
+        <item name="backgroundTint">?attr/glassDialog</item>
         <item name="shapeAppearance">@style/Fatura.Shape.ExtraLarge</item>
     </style>
 
@@ -84,27 +441,27 @@
     </style>
 
     <style name="Fatura.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/glass_dialog</item>
+        <item name="backgroundTint">?attr/glassDialog</item>
         <item name="shapeAppearance">@style/Fatura.Shape.ExtraLarge</item>
     </style>
 
-    <!-- ===================== Cards (frosted glass) ===================== -->
+    <!-- ===================== Cards (frosted glass / solid on the plain modes) ===================== -->
     <style name="Fatura.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/glass_fill</item>
+        <item name="cardBackgroundColor">?attr/glassFill</item>
         <item name="cardCornerRadius">@dimen/card_radius</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="strokeColor">?attr/glassStroke</item>
         <item name="strokeWidth">1dp</item>
-        <item name="rippleColor">@color/glass_tint</item>
+        <item name="rippleColor">?attr/glassPressed</item>
     </style>
 
     <style name="Fatura.Card.Strong">
-        <item name="cardBackgroundColor">@color/glass_fill_strong</item>
+        <item name="cardBackgroundColor">?attr/glassFillStrong</item>
     </style>
 
     <!-- ===================== Text fields ===================== -->
     <style name="Fatura.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">@color/glass_fill</item>
+        <item name="boxBackgroundColor">?attr/glassField</item>
         <item name="boxStrokeColor">@color/input_stroke</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
@@ -112,11 +469,12 @@
         <item name="boxCornerRadiusTopEnd">@dimen/field_radius</item>
         <item name="boxCornerRadiusBottomStart">@dimen/field_radius</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/field_radius</item>
-        <item name="hintTextColor">@color/md_primary</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="Fatura.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxBackgroundColor">@color/glass_fill</item>
+        <item name="boxBackgroundColor">?attr/glassField</item>
         <item name="boxStrokeColor">@color/input_stroke</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
@@ -124,7 +482,7 @@
         <item name="boxCornerRadiusTopEnd">@dimen/field_radius</item>
         <item name="boxCornerRadiusBottomStart">@dimen/field_radius</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/field_radius</item>
-        <item name="hintTextColor">@color/md_primary</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
     </style>
 
     <!-- ===================== Chips ===================== -->
@@ -134,43 +492,73 @@
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipMinHeight">40dp</item>
         <item name="shapeAppearance">@style/Fatura.Shape.Pill</item>
+        <item name="android:textAppearance">@style/TextAppearance.Fatura.LabelLarge</item>
         <item name="android:textColor">@color/chip_glass_text</item>
-        <item name="checkedIconTint">@color/md_primary</item>
-        <item name="rippleColor">@color/glass_tint</item>
+        <item name="checkedIconTint">?attr/colorPrimary</item>
+        <item name="rippleColor">?attr/glassPressed</item>
     </style>
 
-    <!-- ===================== Buttons ===================== -->
+    <!-- ===================== Buttons =====================
+         Inter SemiBold, sentence case, no letter spacing, pill corners, subtle ripple. -->
     <style name="Fatura.GlassButton" parent="Widget.Material3.Button.TonalButton">
-        <item name="backgroundTint">@color/glass_fill_strong</item>
-        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="backgroundTint">?attr/glassFillStrong</item>
+        <item name="strokeColor">?attr/glassStroke</item>
         <item name="strokeWidth">1dp</item>
-        <item name="android:textColor">@color/md_on_surface</item>
-        <item name="iconTint">@color/md_primary</item>
-        <item name="rippleColor">@color/glass_tint</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="iconTint">?attr/colorPrimary</item>
+        <item name="rippleColor">?attr/glassPressed</item>
         <item name="shapeAppearance">@style/Fatura.Shape.Pill</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
     <style name="Fatura.PrimaryButton" parent="Widget.Material3.Button">
         <item name="backgroundTint">@color/primary_button_bg</item>
-        <item name="android:textColor">@color/on_brand</item>
-        <item name="iconTint">@color/on_brand</item>
-        <item name="cornerRadius">50dp</item>
-        <item name="android:minHeight">56dp</item>
+        <item name="android:textColor">?attr/onBrand</item>
+        <item name="iconTint">?attr/onBrand</item>
+        <item name="rippleColor">@color/ripple_on_brand</item>
+        <item name="cornerRadius">27dp</item>
+        <item name="android:minHeight">54dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.01</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="iconPadding">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- Quiet text button (e.g. "Cancel" under a primary button) -->
+    <style name="Fatura.TextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="rippleColor">?attr/glassPressed</item>
+        <item name="shapeAppearance">@style/Fatura.Shape.Pill</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <!-- Small tinted pill, e.g. the "Pay" button in list rows -->
     <style name="Fatura.PillButton.Small" parent="Widget.Material3.Button.TonalButton">
-        <item name="backgroundTint">@color/glass_tint</item>
-        <item name="android:textColor">@color/md_primary</item>
-        <item name="iconTint">@color/md_primary</item>
+        <item name="backgroundTint">?attr/glassTint</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="iconTint">?attr/colorPrimary</item>
         <item name="shapeAppearance">@style/Fatura.Shape.Pill</item>
         <item name="android:minHeight">34dp</item>
         <item name="android:minWidth">0dp</item>
@@ -179,32 +567,30 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="rippleColor">@color/glass_tint</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="rippleColor">?attr/glassPressed</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
     <!-- Segment of a MaterialButtonToggleGroup (glass segmented control) -->
     <style name="Fatura.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="backgroundTint">@color/toggle_glass_bg</item>
-        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="strokeColor">?attr/glassStroke</item>
         <item name="strokeWidth">1dp</item>
         <item name="android:textColor">@color/toggle_glass_text</item>
-        <item name="rippleColor">@color/glass_tint</item>
+        <item name="rippleColor">?attr/glassPressed</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="Fatura.Fab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
-        <item name="backgroundTint">@color/brand</item>
-        <item name="android:textColor">@color/on_brand</item>
-        <item name="iconTint">@color/on_brand</item>
-        <item name="rippleColor">@color/glass_sheen</item>
-        <item name="shapeAppearanceOverlay">@style/Fatura.Shape.Pill</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:outlineSpotShadowColor" tools:targetApi="28">@color/brand</item>
-        <item name="android:outlineAmbientShadowColor" tools:targetApi="28">@color/brand</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <!-- ===================== Toolbar ===================== -->
@@ -216,60 +602,69 @@
     </style>
 
     <style name="Fatura.ToolbarTitle" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textStyle">bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:textSize">30sp</item>
-        <item name="android:letterSpacing">-0.01</item>
-        <item name="android:textColor">@color/md_on_surface</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <!-- ===================== Bottom navigation ===================== -->
     <style name="Fatura.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/glass_tint</item>
+        <item name="android:color">?attr/glassTint</item>
     </style>
 
     <style name="Fatura.NavLabel" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:textStyle">bold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <!-- ===================== Text ===================== -->
     <style name="Fatura.SectionTitle" parent="">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">?attr/textMuted</item>
         <item name="android:layout_marginTop">26dp</item>
         <item name="android:layout_marginBottom">10dp</item>
         <item name="android:layout_marginStart">6dp</item>
     </style>
 
     <style name="Fatura.Title" parent="">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.HeadlineSmall</item>
+        <item name="android:textAppearance">@style/TextAppearance.Fatura.HeadlineSmall</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/md_on_surface</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <style name="Fatura.CardTitle" parent="">
         <item name="android:textSize">17sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/md_on_surface</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <style name="Fatura.Subtitle" parent="">
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textColor">?attr/textMuted</item>
     </style>
 
     <style name="Fatura.Body" parent="">
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/md_on_surface</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <style name="Fatura.BigNumber" parent="">
         <item name="android:textSize">@dimen/text_big_number</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/md_on_surface</item>
-        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">-0.03</item>
         <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:maxLines">1</item>

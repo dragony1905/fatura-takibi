@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/md_on_surface"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -57,7 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
-                    android:textColor="@color/text_muted"
+                    android:textColor="?attr/textMuted"
                     android:textSize="13sp" />
 
                 <TextView
@@ -86,7 +86,7 @@
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
                 android:maxLines="1"
-                android:textColor="@color/md_on_surface"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -109,7 +109,7 @@
                 android:paddingEnd="10dp"
                 android:paddingBottom="3dp"
                 android:text="@string/due_autopay"
-                android:textColor="@color/text_muted"
+                android:textColor="?attr/textMuted"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />

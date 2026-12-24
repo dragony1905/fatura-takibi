@@ -3,6 +3,7 @@ package com.dragony.faturatakibi.ui
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
@@ -10,7 +11,6 @@ import android.os.Build
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.LinearInterpolator
-import androidx.core.content.ContextCompat
 import com.dragony.faturatakibi.R
 import kotlin.math.PI
 import kotlin.math.cos
@@ -22,6 +22,9 @@ import kotlin.math.sin
  * On Android 12+ the view blurs itself with RenderEffect for a frosted look;
  * on older versions the radial gradients alone are already soft.
  * Put it as the first, match_parent child of a screen's root.
+ *
+ * Colors come from the theme (?attr/blob1..blob4). When ?attr/showGlassBlobs is false (the plain
+ * black / white surfaces) the view hides itself: nothing is drawn, no animator, no RenderEffect.
  */
 class GlassBackgroundView @JvmOverloads constructor(
     context: Context,
@@ -43,11 +46,14 @@ class GlassBackgroundView @JvmOverloads constructor(
         var shader: Shader? = null
     }
 
+    /** False on the plain surfaces: the view stays GONE and does no work. */
+    private val enabledByTheme: Boolean = context.attrBool(R.attr.showGlassBlobs, true)
+
     private val blobs = listOf(
-        Blob(color(R.color.blob_1), 0.12f, 0.10f, 0.56f, 0.00f, 0.12f, 0.06f),
-        Blob(color(R.color.blob_2), 0.92f, 0.32f, 0.50f, 0.27f, 0.10f, 0.08f),
-        Blob(color(R.color.blob_3), 0.18f, 0.70f, 0.46f, 0.52f, 0.11f, 0.05f),
-        Blob(color(R.color.blob_4), 0.86f, 0.94f, 0.44f, 0.78f, 0.09f, 0.07f),
+        Blob(color(R.attr.blob1), 0.12f, 0.10f, 0.56f, 0.00f, 0.12f, 0.06f),
+        Blob(color(R.attr.blob2), 0.92f, 0.32f, 0.50f, 0.27f, 0.10f, 0.08f),
+        Blob(color(R.attr.blob3), 0.18f, 0.70f, 0.46f, 0.52f, 0.11f, 0.05f),
+        Blob(color(R.attr.blob4), 0.86f, 0.94f, 0.44f, 0.78f, 0.09f, 0.07f),
     )
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
     private var t = 0f
@@ -58,13 +64,19 @@ class GlassBackgroundView @JvmOverloads constructor(
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         isClickable = false
         isFocusable = false
-        if (blurred) Glass.blur(this, 80f)
+        if (!enabledByTheme) {
+            visibility = GONE
+            setWillNotDraw(true)
+        } else if (blurred) {
+            Glass.blur(this, 80f)
+        }
     }
 
-    private fun color(id: Int): Int = ContextCompat.getColor(context, id)
+    private fun color(attr: Int): Int = context.attrColor(attr, Color.TRANSPARENT)
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
+        if (!enabledByTheme) return
         val size = max(w, h).toFloat()
         blobs.forEach { b ->
             val radius = max(1f, size * b.r)
@@ -88,6 +100,7 @@ class GlassBackgroundView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        if (!enabledByTheme) return
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
@@ -130,7 +143,7 @@ class GlassBackgroundView @JvmOverloads constructor(
     }
 
     private fun startDrift() {
-        if (animator != null) return
+        if (!enabledByTheme || animator != null) return
         // Respects "Remove animations" / animator duration scale 0
         if (!ValueAnimator.areAnimatorsEnabled()) return
         animator = ValueAnimator.ofFloat(0f, 1f).apply {

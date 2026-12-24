@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ayarlar ekranı (iOS tarzı) ve cam bileşenler. -->
+<resources>
+    <string name="s_title">Ayarlar</string>
+    <string name="s_section_appearance">Görünüm</string>
+    <string name="s_section_general">Genel</string>
+    <string name="s_accent">Renk</string>
+    <string name="s_theme_note">Düz siyah, OLED ekranlarda hem şık görünür hem de pil ömrünü uzatır. Düz beyaz her şeyi sade ve aydınlık gösterir.</string>
+    <string name="s_lang_system">Sistem</string>
+    <string name="s_language_note">“Sistem” seçiliyse telefonunun dili kullanılır. Tutarlar seçtiğin para biriminin simgesiyle gösterilir, kur çevrilmez.</string>
+    <string name="s_test_sub">Hatırlatmaların sana ulaştığından emin ol</string>
+    <string name="s_download_sub">En yeni APK, doğrudan GitHub\'dan</string>
+    <string name="s_switch_on">Açık</string>
+    <string name="s_switch_off">Kapalı</string>
+</resources>

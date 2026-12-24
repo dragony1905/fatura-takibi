@@ -43,9 +43,12 @@ class SummaryFragment : Fragment(), Refreshable {
         emptyState = view.findViewById(R.id.empty_state)
         scroll?.let { padForBottomNav(it) }
         emptyState?.let { padForBottomNav(it) }
-        view.findViewById<MaterialButton>(R.id.empty_add).setOnClickListener { openEditBill(requireContext()) }
+        view.findViewById<MaterialButton>(R.id.empty_add).apply {
+            setOnClickListener { openEditBill(requireContext()) }
+            pressable()
+        }
         val subsBadge = view.findViewById<View>(R.id.subs_badge)
-        tintBackground(subsBadge, ColorUtils.setAlphaComponent(requireContext().colorOf(R.color.brand), 46))
+        tintBackground(subsBadge, ColorUtils.setAlphaComponent(requireContext().attrColor(R.attr.brandColor), 46))
         lastSignature = null
         firstBind = true
         refresh()
@@ -181,10 +184,12 @@ class SummaryFragment : Fragment(), Refreshable {
         pay.isVisible = showPay
         pay.contentDescription = "${getString(R.string.action_pay)} ${bill.name}"
         pay.setOnClickListener { (activity as? MainActivity)?.showPayDialog(bill.id) }
+        pay.pressable(0.92f)
         row.findViewById<View>(R.id.due_auto).isVisible = bill.autopay && !showPay
 
         row.contentDescription = getString(R.string.due_row_cd, bill.name, amount, date, rel)
         row.setOnClickListener { openEditBill(ctx, bill.id) }
+        row.pressable(0.97f)
         parent.addView(row)
     }
 }

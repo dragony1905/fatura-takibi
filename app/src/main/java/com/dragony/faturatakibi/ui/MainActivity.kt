@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -18,9 +17,8 @@ import com.dragony.faturatakibi.R
 import com.dragony.faturatakibi.alarm.Scheduler
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ThemedActivity() {
 
     companion object {
         const val EXTRA_BILL = "bill_id"
@@ -32,7 +30,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private lateinit var toolbar: MaterialToolbar
-    private lateinit var fab: ExtendedFloatingActionButton
+    private lateinit var fab: GlassFab
     private lateinit var nav: BottomNavigationView
     private lateinit var navCard: View
 
@@ -147,12 +145,7 @@ class MainActivity : AppCompatActivity() {
                 else -> R.string.tab_summary
             }
         )
-        if (itemId == R.id.nav_stats) {
-            fab.hide()
-        } else {
-            fab.show()
-            fab.extend()
-        }
+        if (itemId == R.id.nav_stats) fab.hide() else fab.show()
     }
 
     /** Lifts the floating nav pill and the FAB above the system navigation bar. */

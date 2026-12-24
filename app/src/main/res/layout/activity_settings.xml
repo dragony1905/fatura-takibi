@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- iOS-style settings: large title that collapses into the top bar, grouped inset glass cards.
+     The groups themselves are built in SettingsActivity (SettingsKit) so all colors follow the theme. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -8,511 +9,90 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/settings_scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
         <LinearLayout
-            android:id="@+id/app_bar"
+            android:id="@+id/settings_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="40dp">
 
-            <com.google.android.material.appbar.MaterialToolbar
-                android:id="@+id/toolbar"
-                style="@style/Fatura.Toolbar"
+            <!-- Height = top bar + status bar, set from window insets in code -->
+            <View
+                android:id="@+id/s_top_spacer"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                app:navigationContentDescription="@string/b_back"
-                app:navigationIcon="@drawable/ic_back"
-                app:title="@string/b_settings_title" />
-        </LinearLayout>
+                android:layout_height="56dp" />
 
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false">
-
-            <LinearLayout
-                android:id="@+id/settings_content"
+            <TextView
+                android:id="@+id/s_large_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/inter_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.02"
                 android:paddingTop="4dp"
-                android:paddingBottom="32dp">
+                android:paddingBottom="4dp"
+                android:text="@string/s_title"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="34sp" />
 
-                <!-- ===== Language ===== -->
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/s_groups"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+    <!-- Top bar: back button + small title. Its background fades in while scrolling. -->
+    <FrameLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-                        <TextView
-                            style="@style/b_RowTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="12dp"
-                            android:gravity="center_vertical"
-                            android:text="@string/b_set_language"
-                            app:drawableStartCompat="@drawable/ic_language"
-                            app:drawableTint="@color/brand" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp">
 
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/cg_language"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            app:chipSpacingHorizontal="8dp"
-                            app:selectionRequired="true"
-                            app:singleSelection="true">
+            <ImageView
+                android:id="@+id/s_btn_back"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/b_back"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/s_ic_back" />
 
-                            <com.google.android.material.chip.Chip
-                                android:id="@+id/chip_lang_system"
-                                style="@style/Fatura.Chip.Choice"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/b_lang_system" />
+            <TextView
+                android:id="@+id/s_small_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:alpha="0"
+                android:fontFamily="@font/inter_semibold"
+                android:importantForAccessibility="no"
+                android:text="@string/s_title"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="17sp" />
+        </FrameLayout>
 
-                            <com.google.android.material.chip.Chip
-                                android:id="@+id/chip_lang_tr"
-                                style="@style/Fatura.Chip.Choice"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/b_lang_tr" />
-
-                            <com.google.android.material.chip.Chip
-                                android:id="@+id/chip_lang_en"
-                                style="@style/Fatura.Chip.Choice"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/b_lang_en" />
-                        </com.google.android.material.chip.ChipGroup>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Currency ===== -->
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            style="@style/b_RowTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="12dp"
-                            android:gravity="center_vertical"
-                            android:text="@string/b_set_currency"
-                            app:drawableStartCompat="@drawable/ic_money"
-                            app:drawableTint="@color/brand" />
-
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/cg_currency"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            app:chipSpacingHorizontal="8dp"
-                            app:selectionRequired="true"
-                            app:singleSelection="true" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Reminders ===== -->
-                <TextView
-                    style="@style/Fatura.SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_marginTop="22dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/b_set_reminders" />
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingVertical="6dp">
-
-                        <!-- Notifications on/off -->
-                        <LinearLayout
-                            android:id="@+id/row_notifications"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:minHeight="64dp"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="10dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_bell"
-                                app:tint="@color/brand" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="14dp"
-                                android:layout_marginEnd="10dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    style="@style/b_RowTitle"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_notifications" />
-
-                                <TextView
-                                    style="@style/b_Muted"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_notifications_sub" />
-                            </LinearLayout>
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/sw_notifications"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="54dp"
-                            app:dividerColor="@color/glass_stroke" />
-
-                        <!-- Reminder time -->
-                        <LinearLayout
-                            android:id="@+id/row_time"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:minHeight="64dp"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="10dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_time"
-                                app:tint="@color/brand" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="14dp"
-                                android:layout_marginEnd="10dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    style="@style/b_RowTitle"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_time" />
-
-                                <TextView
-                                    style="@style/b_Muted"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_time_sub" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/tv_time_value"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/bg_glass_pill"
-                                android:paddingHorizontal="14dp"
-                                android:paddingVertical="6dp"
-                                android:textColor="@color/brand"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="54dp"
-                            app:dividerColor="@color/glass_stroke" />
-
-                        <!-- Overdue daily -->
-                        <LinearLayout
-                            android:id="@+id/row_overdue"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:minHeight="64dp"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="10dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/b_ic_repeat"
-                                app:tint="@color/brand" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="14dp"
-                                android:layout_marginEnd="10dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    style="@style/b_RowTitle"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_overdue" />
-
-                                <TextView
-                                    style="@style/b_Muted"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/b_set_overdue_sub" />
-                            </LinearLayout>
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/sw_overdue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_test_notification"
-                            style="@style/b_ActionButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="12dp"
-                            android:layout_marginTop="6dp"
-                            android:layout_marginBottom="8dp"
-                            android:text="@string/b_set_test"
-                            app:icon="@drawable/b_ic_send" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Backup ===== -->
-                <TextView
-                    style="@style/Fatura.SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_marginTop="22dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/b_set_backup" />
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            style="@style/b_Muted"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="6dp"
-                            android:layout_marginTop="4dp"
-                            android:layout_marginBottom="10dp"
-                            android:text="@string/b_set_backup_sub" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_export"
-                            style="@style/b_ActionButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/b_export"
-                            app:icon="@drawable/ic_export" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_import"
-                            style="@style/b_ActionButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="@string/b_import"
-                            app:icon="@drawable/ic_import" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Battery tip (only on phones known for aggressive battery saving) ===== -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/card_battery"
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:visibility="gone">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            style="@style/b_RowTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="12dp"
-                            android:gravity="center_vertical"
-                            android:text="@string/b_set_battery"
-                            app:drawableStartCompat="@drawable/b_ic_battery"
-                            app:drawableTint="@color/status_due" />
-
-                        <TextView
-                            style="@style/b_Muted"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="@string/b_battery_text"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_battery"
-                            style="@style/b_ActionButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="@string/b_battery_open"
-                            app:icon="@drawable/b_ic_battery" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== About ===== -->
-                <TextView
-                    style="@style/Fatura.SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_marginTop="22dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/b_set_about" />
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Fatura.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="56dp"
-                            android:background="@drawable/glass_sheen" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="16dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="52dp"
-                                    android:layout_height="52dp"
-                                    android:importantForAccessibility="no"
-                                    android:src="@mipmap/ic_launcher_round" />
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="14dp"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        style="@style/Fatura.Title"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/app_name" />
-
-                                    <TextView
-                                        android:id="@+id/tv_version"
-                                        style="@style/b_Muted"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                            </LinearLayout>
-
-                            <TextView
-                                style="@style/b_Muted"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
-                                android:drawablePadding="10dp"
-                                android:gravity="center_vertical"
-                                android:text="@string/b_privacy"
-                                android:textSize="14sp"
-                                app:drawableStartCompat="@drawable/b_ic_info"
-                                app:drawableTint="@color/status_paid" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btn_download"
-                                style="@style/Fatura.PrimaryButton"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="16dp"
-                                android:text="@string/b_download"
-                                app:icon="@drawable/b_ic_download"
-                                app:iconGravity="textStart" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btn_github"
-                                style="@style/b_ActionButton"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/b_github"
-                                app:icon="@drawable/b_ic_code" />
-                        </LinearLayout>
-                    </FrameLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-    </LinearLayout>
+        <View
+            android:id="@+id/s_bar_line"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_gravity="bottom"
+            android:alpha="0" />
+    </FrameLayout>
 </FrameLayout>

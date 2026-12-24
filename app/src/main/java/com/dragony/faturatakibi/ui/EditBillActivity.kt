@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -24,7 +23,6 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.time.Instant
@@ -32,7 +30,7 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 /** Fatura / abonelik ekleme ve düzenleme. "bill_id" yoksa ya da 0 ise yeni kayıt. */
-class EditBillActivity : AppCompatActivity() {
+class EditBillActivity : ThemedActivity() {
 
     companion object {
         const val EXTRA_BILL_ID = "bill_id"
@@ -40,6 +38,7 @@ class EditBillActivity : AppCompatActivity() {
         private const val KEY_PERIOD = "period"
         private const val KEY_DUE = "due"
         private const val KEY_REMIND = "remind"
+        private const val KEY_AUTOPAY = "autopay"
         private val REMIND_OPTIONS = listOf(0, 1, 2, 3, 5, 7)
     }
 
@@ -56,7 +55,7 @@ class EditBillActivity : AppCompatActivity() {
     private lateinit var etAmount: TextInputEditText
     private lateinit var etDue: TextInputEditText
     private lateinit var tilDue: TextInputLayout
-    private lateinit var swAutopay: MaterialSwitch
+    private lateinit var swAutopay: GlassSwitch
     private lateinit var etNote: TextInputEditText
     private lateinit var heroBadge: TextView
     private lateinit var heroName: TextView
@@ -123,6 +122,8 @@ class EditBillActivity : AppCompatActivity() {
             period = Period.of(savedInstanceState.getString(KEY_PERIOD))
             due = LocalDate.ofEpochDay(savedInstanceState.getLong(KEY_DUE, due.toEpochDay()))
             remind = savedInstanceState.getInt(KEY_REMIND, remind)
+            // GlassSwitch is a plain View: keep its state here instead of relying on view state
+            swAutopay.isChecked = savedInstanceState.getBoolean(KEY_AUTOPAY, ex?.autopay ?: false)
         } else if (ex != null) {
             etName.setText(ex.name)
             etAmount.setText(Money.plain(this, ex.amount))
@@ -149,8 +150,14 @@ class EditBillActivity : AppCompatActivity() {
         etDue.setOnClickListener(openPicker)
         tilDue.setStartIconOnClickListener(openPicker)
 
-        findViewById<View>(R.id.card_autopay).setOnClickListener { swAutopay.toggle() }
-        findViewById<View>(R.id.btn_save).setOnClickListener { save() }
+        findViewById<View>(R.id.card_autopay).apply {
+            setOnClickListener { swAutopay.isChecked = !swAutopay.isChecked }
+            pressable(0.98f)
+        }
+        findViewById<View>(R.id.btn_save).apply {
+            setOnClickListener { save() }
+            pressable()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -159,6 +166,7 @@ class EditBillActivity : AppCompatActivity() {
         outState.putString(KEY_PERIOD, period.name)
         outState.putLong(KEY_DUE, due.toEpochDay())
         outState.putInt(KEY_REMIND, remind)
+        outState.putBoolean(KEY_AUTOPAY, swAutopay.isChecked)
     }
 
     // ---------- Seçim çipleri ----------
@@ -169,6 +177,7 @@ class EditBillActivity : AppCompatActivity() {
         chip.text = label
         chip.isCheckable = true
         chip.setOnClickListener { onClick() }
+        chip.pressable(0.94f)
         group.addView(chip)
         return chip
     }

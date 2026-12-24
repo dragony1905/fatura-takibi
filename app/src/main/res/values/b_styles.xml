@@ -8,7 +8,12 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:stateListAnimator">@null</item>
         <item name="android:checkable">true</item>
         <item name="cornerRadius">22dp</item>
         <item name="iconGravity">textStart</item>
@@ -26,6 +31,10 @@
         <item name="android:paddingEnd">16dp</item>
         <item name="android:textSize">13sp</item>
         <item name="cornerRadius">18dp</item>
+        <!-- Tinted with the accent, like the "Pay" pill on the summary -->
+        <item name="backgroundTint">?attr/glassTint</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
     <!-- Full-width glass button used for actions in settings -->
@@ -43,7 +52,7 @@
 
     <!-- Muted secondary text -->
     <style name="b_Muted">
-        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textColor">?attr/textMuted</item>
         <item name="android:textSize">13sp</item>
     </style>
 
@@ -51,7 +60,8 @@
     <style name="b_RowTitle">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
     </style>
 
     <!-- Small rounded tag, e.g. "auto" -->
@@ -62,7 +72,8 @@
         <item name="android:paddingTop">2dp</item>
         <item name="android:paddingBottom">2dp</item>
         <item name="android:textSize">11sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/brand</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 </resources>

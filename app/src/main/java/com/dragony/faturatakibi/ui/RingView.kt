@@ -7,11 +7,9 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.SweepGradient
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
-import androidx.core.content.ContextCompat
 import com.dragony.faturatakibi.R
 import kotlin.math.min
 
@@ -31,7 +29,7 @@ class RingView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = stroke
         strokeCap = Paint.Cap.ROUND
-        color = ContextCompat.getColor(context, R.color.chart_track)
+        color = context.attrColor(R.attr.chartTrack)
     }
     private val arcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -40,14 +38,16 @@ class RingView @JvmOverloads constructor(
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        typeface = context.inter(InterWeight.BOLD)
         textSize = context.spf(24f)
-        color = ContextCompat.getColor(context, R.color.md_on_surface)
+        letterSpacing = -0.02f
+        color = context.attrColor(com.google.android.material.R.attr.colorOnSurface)
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         textSize = context.spf(12f)
-        color = ContextCompat.getColor(context, R.color.text_muted)
+        typeface = context.inter(InterWeight.MEDIUM)
+        color = context.attrColor(R.attr.textMuted)
     }
 
     private val oval = RectF()
@@ -116,17 +116,15 @@ class RingView @JvmOverloads constructor(
         if (width == 0 || height == 0) return
         val c = context
         val colors = if (target >= 1f) {
-            intArrayOf(
-                ContextCompat.getColor(c, R.color.status_paid),
-                0xFF22D3EE.toInt(),
-                ContextCompat.getColor(c, R.color.status_paid),
-            )
+            val paid = c.attrColor(R.attr.statusPaid)
+            intArrayOf(paid, 0xFF22D3EE.toInt(), paid)
         } else {
+            val brand2 = c.attrColor(R.attr.brandColor2)
             intArrayOf(
-                ContextCompat.getColor(c, R.color.brand_2),
-                ContextCompat.getColor(c, R.color.brand),
-                ContextCompat.getColor(c, R.color.brand_light),
-                ContextCompat.getColor(c, R.color.brand_2),
+                brand2,
+                c.attrColor(R.attr.brandColor),
+                c.attrColor(R.attr.brandColorLight),
+                brand2,
             )
         }
         val sweep = SweepGradient(oval.centerX(), oval.centerY(), colors, null)

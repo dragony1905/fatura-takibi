@@ -5,12 +5,10 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import androidx.annotation.ColorInt
-import androidx.core.content.ContextCompat
 import com.dragony.faturatakibi.R
 import kotlin.math.min
 
@@ -32,7 +30,7 @@ class DonutChartView @JvmOverloads constructor(
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = stroke
-        color = ContextCompat.getColor(context, R.color.chart_track)
+        color = context.attrColor(R.attr.chartTrack)
     }
     private val slicePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -42,17 +40,19 @@ class DonutChartView @JvmOverloads constructor(
     private val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = context.dpf(1.2f)
-        color = ContextCompat.getColor(context, R.color.glass_stroke)
+        color = context.attrColor(R.attr.glassStroke)
     }
     private val centerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        color = ContextCompat.getColor(context, R.color.md_on_surface)
+        typeface = context.inter(InterWeight.BOLD)
+        letterSpacing = -0.02f
+        color = context.attrColor(com.google.android.material.R.attr.colorOnSurface)
     }
     private val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         textSize = context.spf(12f)
-        color = ContextCompat.getColor(context, R.color.text_muted)
+        typeface = context.inter(InterWeight.MEDIUM)
+        color = context.attrColor(R.attr.textMuted)
     }
 
     private val oval = RectF()

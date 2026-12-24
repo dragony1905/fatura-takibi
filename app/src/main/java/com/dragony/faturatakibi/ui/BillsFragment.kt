@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -79,6 +78,8 @@ class BillsFragment : Fragment(R.layout.fragment_bills), Refreshable {
         styleSegment(btnHistory)
         btnActive.setOnClickListener { selectTab(false) }
         btnHistory.setOnClickListener { selectTab(true) }
+        btnActive.pressable()
+        btnHistory.pressable()
 
         // --- Filtre çipleri ---
         val chips = view.findViewById<ChipGroup>(R.id.bills_filter)
@@ -89,6 +90,7 @@ class BillsFragment : Fragment(R.layout.fragment_bills), Refreshable {
                 null -> R.id.chip_filter_all
             }
         )
+        for (i in 0 until chips.childCount) chips.getChildAt(i).pressable(0.94f)
         chips.setOnCheckedStateChangeListener { _, ids ->
             filter = when (ids.firstOrNull()) {
                 R.id.chip_filter_bills -> Kind.BILL
@@ -111,7 +113,10 @@ class BillsFragment : Fragment(R.layout.fragment_bills), Refreshable {
         listHistory.adapter = paymentAdapter
         attachSwipe(listHistory)
 
-        view.findViewById<View>(R.id.btn_empty_add).setOnClickListener { openEditor(0L) }
+        view.findViewById<View>(R.id.btn_empty_add).apply {
+            setOnClickListener { openEditor(0L) }
+            pressable()
+        }
 
         // Alt gezinme çubuğunun ve sistem çubuğunun arkasında kalmasın
         keepAboveNavBar(listBills)
@@ -182,12 +187,13 @@ class BillsFragment : Fragment(R.layout.fragment_bills), Refreshable {
     /** Seçili yarım marka renginde dolu, diğeri şeffaf cam. */
     private fun styleSegment(btn: MaterialButton) {
         val ctx = btn.context
-        val brand = ContextCompat.getColor(ctx, R.color.brand)
+        val brand = ctx.attrColor(R.attr.brandColor)
+        val onBrand = ctx.attrColor(R.attr.onBrand, Color.WHITE)
         val onSurface = MaterialColors.getColor(btn, com.google.android.material.R.attr.colorOnSurface)
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         btn.isCheckable = true
         btn.backgroundTintList = ColorStateList(states, intArrayOf(brand, Color.TRANSPARENT))
-        val text = ColorStateList(states, intArrayOf(Color.WHITE, onSurface))
+        val text = ColorStateList(states, intArrayOf(onBrand, onSurface))
         btn.setTextColor(text)
         btn.iconTint = text
         btn.rippleColor = ColorStateList.valueOf(ColorUtils.setAlphaComponent(brand, 0x33))

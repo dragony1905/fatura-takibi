@@ -8,7 +8,6 @@ import android.os.Build
 import android.view.View
 import androidx.annotation.ColorInt
 import androidx.annotation.RequiresApi
-import androidx.core.content.ContextCompat
 import com.dragony.faturatakibi.R
 
 /** Small helpers for the Liquid Glass look. */
@@ -26,8 +25,8 @@ object Glass {
     /** A rounded glass shape (pill when [radiusPx] is large) built in code. */
     fun shape(
         ctx: Context,
-        @ColorInt fill: Int = ContextCompat.getColor(ctx, R.color.glass_fill),
-        @ColorInt stroke: Int = ContextCompat.getColor(ctx, R.color.glass_stroke),
+        @ColorInt fill: Int = ctx.attrColor(R.attr.glassFill),
+        @ColorInt stroke: Int = ctx.attrColor(R.attr.glassStroke),
         radiusPx: Float = ctx.dp(999).toFloat(),
     ): GradientDrawable = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE

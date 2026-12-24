@@ -42,7 +42,10 @@ class BillAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_bill, parent, false))
+        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_bill, parent, false)).also {
+            it.card.pressable(0.97f)
+            it.pay.pressable(0.92f)
+        }
 
     override fun getItemCount(): Int = items.size
 
@@ -89,7 +92,9 @@ class PaymentAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_payment, parent, false))
+        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_payment, parent, false)).also {
+            it.card.pressable(0.97f)
+        }
 
     override fun getItemCount(): Int = items.size
 

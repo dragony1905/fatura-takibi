@@ -41,7 +41,8 @@
     <color name="glass_stroke">#29FFFFFF</color>
     <color name="glass_sheen">#1FFFFFFF</color>
     <color name="glass_tint">#40A78BFA</color>
-    <color name="glass_dialog">#F21C1830</color>
+    <color name="glass_dialog">#F51C1B26</color>
+    <color name="glass_pressed">#1FFFFFFF</color>
 
     <color name="bg_top">#0B0A1A</color>
     <color name="bg_mid">#0E0C22</color>

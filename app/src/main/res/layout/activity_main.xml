@@ -35,17 +35,15 @@
             android:layout_weight="1" />
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+    <!-- Floating glass "+" button (bottom margin is set from the insets in code) -->
+    <com.dragony.faturatakibi.ui.GlassFab
         android:id="@+id/fab_add"
-        style="@style/Fatura.Fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="@dimen/screen_padding"
         android:layout_marginBottom="102dp"
-        android:contentDescription="@string/action_add"
-        android:text="@string/action_add"
-        app:icon="@drawable/ic_add" />
+        android:contentDescription="@string/action_add" />
 
     <!-- Floating glass pill navigation -->
     <com.google.android.material.card.MaterialCardView
@@ -72,7 +70,7 @@
                 app:elevation="0dp"
                 app:itemActiveIndicatorStyle="@style/Fatura.NavIndicator"
                 app:itemIconTint="@color/nav_item"
-                app:itemRippleColor="@color/glass_tint"
+                app:itemRippleColor="?attr/glassPressed"
                 app:itemTextAppearanceActive="@style/Fatura.NavLabel"
                 app:itemTextAppearanceInactive="@style/Fatura.NavLabel"
                 app:itemTextColor="@color/nav_item"

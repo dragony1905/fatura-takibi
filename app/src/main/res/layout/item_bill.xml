@@ -73,7 +73,7 @@
                         android:layout_marginEnd="4dp"
                         android:contentDescription="@string/b_autopay_title"
                         android:src="@drawable/ic_autopay"
-                        app:tint="@color/brand" />
+                        app:tint="?attr/brandColor" />
 
                     <TextView
                         android:id="@+id/bill_due"

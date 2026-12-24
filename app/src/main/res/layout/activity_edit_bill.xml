@@ -297,7 +297,7 @@
                             android:layout_height="24dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_autopay"
-                            app:tint="@color/brand" />
+                            app:tint="?attr/brandColor" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -321,10 +321,11 @@
                                 android:text="@string/b_autopay_hint" />
                         </LinearLayout>
 
-                        <com.google.android.material.materialswitch.MaterialSwitch
+                        <com.dragony.faturatakibi.ui.GlassSwitch
                             android:id="@+id/sw_autopay"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/b_autopay_title" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

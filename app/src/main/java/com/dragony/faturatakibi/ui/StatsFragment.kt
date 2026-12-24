@@ -38,8 +38,8 @@ class StatsFragment : Fragment(), Refreshable {
         scroll?.let { padForBottomNav(it) }
         emptyState?.let { padForBottomNav(it) }
         view.findViewById<View>(R.id.stats_split).clipToOutline = true
-        tintBackground(view.findViewById(R.id.stats_dot_bills), requireContext().colorOf(R.color.brand))
-        tintBackground(view.findViewById(R.id.stats_dot_subs), requireContext().colorOf(R.color.accent))
+        tintBackground(view.findViewById(R.id.stats_dot_bills), requireContext().attrColor(R.attr.brandColor))
+        tintBackground(view.findViewById(R.id.stats_dot_subs), requireContext().attrColor(R.attr.chartAccent))
         lastSignature = null
         firstBind = true
         refresh()
