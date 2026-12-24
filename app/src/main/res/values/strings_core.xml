@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Çekirdek metinler (veri, bildirim, tarih). Ekran metinleri strings.xml içinde. -->
+<resources>
+    <string name="app_name">Bill Tracker</string>
+
+    <string name="period_weekly">Weekly</string>
+    <string name="period_monthly">Monthly</string>
+    <string name="period_quarterly">Every 3 months</string>
+    <string name="period_yearly">Yearly</string>
+    <string name="period_once">One time</string>
+
+    <string name="cat_electricity">Electricity</string>
+    <string name="cat_water">Water</string>
+    <string name="cat_gas">Natural gas</string>
+    <string name="cat_internet">Internet</string>
+    <string name="cat_phone">Phone</string>
+    <string name="cat_rent">Rent</string>
+    <string name="cat_dues">Building fees</string>
+    <string name="cat_credit_card">Credit card</string>
+    <string name="cat_loan">Loan</string>
+    <string name="cat_insurance">Insurance</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_streaming">Streaming</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_gaming">Gaming</string>
+    <string name="cat_cloud">Cloud storage</string>
+    <string name="cat_software">Apps &amp; software</string>
+    <string name="cat_gym">Gym</string>
+    <string name="cat_news">News &amp; magazines</string>
+    <string name="cat_other">Other</string>
+
+    <string name="rel_today">Today</string>
+    <string name="rel_tomorrow">Tomorrow</string>
+    <string name="rel_yesterday">Yesterday</string>
+    <plurals name="rel_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="rel_days_overdue">
+        <item quantity="one">%d day overdue</item>
+        <item quantity="other">%d days overdue</item>
+    </plurals>
+
+    <string name="ch_due">Payment reminders</string>
+    <string name="ch_due_desc">Reminds you before a bill or subscription is due</string>
+    <string name="ch_auto">Automatic payments</string>
+    <string name="ch_auto_desc">Tells you when an autopay bill was marked as paid</string>
+
+    <string name="notif_due_today">%1$s · due today</string>
+    <plurals name="notif_due_in">
+        <item quantity="one">%1$s · due tomorrow</item>
+        <item quantity="other">%1$s · due in %2$d days</item>
+    </plurals>
+    <plurals name="notif_overdue">
+        <item quantity="one">%1$s · overdue by %2$d day</item>
+        <item quantity="other">%1$s · overdue by %2$d days</item>
+    </plurals>
+    <plurals name="notif_autopaid_title">
+        <item quantity="one">%d automatic payment marked as paid</item>
+        <item quantity="other">%d automatic payments marked as paid</item>
+    </plurals>
+    <string name="notif_autopaid_text">%s. Check your bank app if you want to be sure.</string>
+    <string name="action_mark_paid">Paid</string>
+</resources>

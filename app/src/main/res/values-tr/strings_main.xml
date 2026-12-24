@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekranlar: gezinme, özet, istatistik (Türkçe) -->
+<resources>
+    <string name="tab_summary">Özet</string>
+    <string name="tab_bills">Ödemeler</string>
+    <string name="tab_stats">İstatistik</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_pay">Öde</string>
+
+    <!-- Özet -->
+    <string name="summary_total_label">Bu ayın toplamı</string>
+    <string name="summary_paid_left">Ödenen %1$s · Kalan %2$s</string>
+    <plurals name="summary_overdue">
+        <item quantity="one">%1$d gecikmiş ödeme · %2$s</item>
+        <item quantity="other">%1$d gecikmiş ödeme · %2$s</item>
+    </plurals>
+    <string name="summary_all_paid">Bu ayki ödemelerin hepsi yapıldı</string>
+    <string name="summary_nothing_due">Bu ay ödenecek bir şey yok</string>
+    <string name="ring_paid">ödendi</string>
+    <string name="ring_cd">Bu ayki ödemelerin %1$s kadarı yapıldı</string>
+    <string name="subs_title">Aylık abonelikler</string>
+    <plurals name="subs_count">
+        <item quantity="one">%d aktif abonelik</item>
+        <item quantity="other">%d aktif abonelik</item>
+    </plurals>
+    <string name="subs_none">Henüz abonelik yok</string>
+    <string name="subs_yearly">Yılda %s</string>
+    <string name="section_overdue">Gecikenler</string>
+    <string name="section_upcoming">Yaklaşanlar · 30 gün</string>
+    <string name="upcoming_empty">Önümüzdeki 30 günde ödeme yok. Keyfine bak.</string>
+    <string name="due_autopay">Otomatik</string>
+    <string name="due_row_cd">%1$s, %2$s, %3$s, %4$s</string>
+
+    <!-- Boş ekran -->
+    <string name="empty_title">Henüz fatura yok</string>
+    <string name="empty_text">Elektrik, kira, Netflix… hepsini ekle. Her son ödeme gününden önce sana hatırlatalım.</string>
+    <string name="empty_action">İlk faturanı ekle</string>
+
+    <!-- İstatistik -->
+    <string name="stats_spend_title">Harcama</string>
+    <string name="stats_spend_sub">Son 6 ay</string>
+    <string name="stats_spend_total">Son 6 ayda %s ödendi</string>
+    <string name="stats_spend_empty">Henüz kayıtlı ödeme yok. Bir faturayı ödendi olarak işaretleyince burada görünür.</string>
+    <string name="stats_cat_title">Kategoriye göre</string>
+    <string name="stats_cat_sub">Düzenli ödemelerin aylık ortalaması</string>
+    <string name="stats_cat_empty">Dağılımı görmek için düzenli fatura ya da abonelik ekle.</string>
+    <string name="stats_per_month">aylık</string>
+    <string name="stats_amount_month">%s / ay</string>
+    <string name="stats_fixed_title">Sabit giderler</string>
+    <string name="stats_avg_monthly">Aylık ortalama sabit gider</string>
+    <string name="stats_yearly">Yıllık</string>
+    <string name="stats_bills">Faturalar</string>
+    <string name="stats_subs">Abonelikler</string>
+    <string name="stats_empty_title">Henüz istatistik yok</string>
+    <string name="stats_empty_text">Fatura ekleyip ödemeleri işaretledikçe grafiklerin burada görünecek.</string>
+    <string name="chart_bar_cd">Son 6 ayın harcaması: %s</string>
+    <string name="chart_donut_cd">Kategoriye göre aylık gider: %s</string>
+</resources>
