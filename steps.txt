@@ -1,0 +1,5 @@
+tap 'Settings' -> 1016 211
+tap 'Settings' -> 1016 211
+tap 'Settings' -> 1016 211
+tap 'Settings' -> 1016 211
+tap 'Settings' -> 1016 211

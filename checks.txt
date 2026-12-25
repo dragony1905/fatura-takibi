@@ -1,0 +1,6 @@
+GECTI  dark açık
+GECTI  black açık
+GECTI  light açık
+GECTI  white açık
+GECTI  system açık
+FATAL sayısı: 0
